@@ -1754,6 +1754,13 @@ const UMOW_USL = {odnowa:"Renowacja elewacji", docieplanie:"Termomodernizacja", 
 document.addEventListener("click", e => { const a = e.target.closest("[data-umow]"); if (!a || window.parent === window) return;
   e.preventDefault(); parent.postMessage({type:"umow", usluga:UMOW_USL[mode] || ""}, location.origin); });
 
+/* strzalka wstecz ze strony glownej: zamknij galerie albo cofnij tryb domku */
+addEventListener("message", e => { if (!e.data || e.data.type !== "dom3d-wstecz") return;
+  let zrobione = false;
+  if (typeof lb !== "undefined" && lb && !lb.hidden){ zamknijLb(); zrobione = true; }
+  else if (mode !== "dom"){ back(); zrobione = true; }
+  try { parent.postMessage({type:"dom3d-wstecz-wynik", zrobione}, "*"); } catch(_){} });
+
 /* osadzenie na stronie glownej (iframe): podaj rodzicowi wysokosc tresci */
 if (window.parent !== window){
   document.documentElement.classList.add("embed");

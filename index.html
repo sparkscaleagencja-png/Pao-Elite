@@ -84,26 +84,18 @@ header.onpage .head-phone:hover{color:var(--accent)}
 @media(max-width:1180px){.head-phone span{display:none}.brand .bt small{display:none}}
 @media(max-width:1020px){.mainnav{display:none}}
 @media(max-width:960px){.head-phone span{display:none}}
-.menu-btn{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);border-radius:6px;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.menu-btn span{display:block;width:20px;height:2px;background:#fff;transition:transform .25s,opacity .2s}
-header.onpage .menu-btn{border-color:var(--ink);background:transparent}
-header.onpage .menu-btn span{background:var(--ink)}
-.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
-.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.wstecz{display:none;flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);border-radius:6px;cursor:pointer;padding:0;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.wstecz svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wstecz:active{transform:scale(.92)}
+header.onpage .wstecz{border-color:var(--ink);background:transparent}
+header.onpage .wstecz svg{stroke:var(--ink)}
 .bm{display:none}
-.mobmenu{position:fixed;top:68px;left:0;right:0;z-index:99;background:#fff;box-shadow:0 18px 40px rgba(20,24,30,.18);padding:.6rem 1.6rem 1.2rem;display:none;flex-direction:column}
-.mobmenu.open{display:flex}
-.mobmenu a{padding:.95rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem}
-.mobmenu a.mm-wa{color:#128c4a}
-.mobmenu a.mm-login{border-bottom:none;color:var(--muted);font-size:.9rem}
 .btn-wa{background:#1fa855;color:#fff;margin-top:1rem}.btn-wa:hover{background:#178a45}
 .vov h1.sub{margin:0}
 .vbtns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
 .fnote{margin:.4rem 0 0;font-size:.78rem;color:#ffffffa8}
-@media(max-width:1020px){.menu-btn{display:flex}}
-@media(min-width:1021px){.mobmenu{display:none!important}}
-@media(max-width:960px){.head-phone span{display:none}}
+@media(max-width:1020px){.wstecz{display:flex}header{gap:.8rem}}
+@media(max-width:400px){header{gap:.5rem;padding:0 .7rem}.head-phone{display:none}.head-right{margin-left:auto}}
 @media(max-width:640px){.brand .bt small{display:none}.head-right{gap:.5rem}.head-login{display:none}.bd{display:none}.bm{display:inline}.head-right .btn-accent{padding:.55rem .85rem}}
 
 /* ================= HERO: KARUZELA WIDEO (zmiana na boki) ================= */
@@ -145,8 +137,6 @@ header.onpage .menu-btn span{background:var(--ink)}
 .vov .vcta.ghost:hover{background:#178a45}
 .vov .vcta.ghost::before,.btn-wa::before{content:"";width:1.45em;height:1.45em;flex:none;background:url(img/whatsapp-bialy.svg) center/contain no-repeat}
 .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:.55rem}
-.mobmenu a.mm-wa{display:flex;align-items:center;gap:.6rem}
-.mobmenu a.mm-wa::before{content:"";width:1.4em;height:1.4em;flex:none;background:url(img/whatsapp-zielony.svg) center/contain no-repeat}
 #vfade{position:absolute;left:0;right:0;bottom:0;height:16vh;pointer-events:none;z-index:5;background:linear-gradient(180deg, rgba(20,22,25,0) 0%, rgba(20,22,25,.82) 100%)}
 .dom3d-sec{position:relative}
 .domload{position:absolute;inset:0;z-index:3;background:var(--bg);transition:opacity .6s ease,visibility 0s .6s}
@@ -488,6 +478,7 @@ textarea{min-height:110px;resize:vertical}
 <body>
 
 <header id="hd">
+  <button class="wstecz" id="wstecz" type="button" aria-label="Wstecz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
   <a class="brand" href="#" aria-label="PAO Elite — strona główna">
     <span class="mark"><img src="img/znak-p.svg" alt="" width="20" height="24"></span>
     <span class="bt"><strong>PAO <b>ELITE</b></strong><small>Renowacja elewacji i dachów</small></span>
@@ -506,20 +497,8 @@ textarea{min-height:110px;resize:vertical}
     </a>
     <a class="head-login" href="https://pao.164.132.243.94.sslip.io/login">Zaloguj się</a>
     <a class="btn btn-accent" href="#kontakt" data-umow=""><span class="bd">Umów bezpłatną wycenę</span><span class="bm">Wycena</span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<nav class="mobmenu" id="mobMenu" aria-label="Menu mobilne">
-  <a href="#kontakt" data-umow="">Umów bezpłatną wycenę</a>
-  <a href="#uslugi">Usługi</a>
-  <a href="realizacje.html">Realizacje</a>
-  <a href="#proces">Jak pracujemy</a>
-  <a href="#faq">FAQ</a>
-  <a href="#kontakt">Kontakt</a>
-  <a class="mm-wa" href="https://wa.me/48608355327?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zapyta%C4%87%20o%20wycen%C4%99.%20Wysy%C5%82am%20zdj%C4%99cia%3A" target="_blank" rel="noopener">Wyślij zdjęcia na WhatsApp</a>
-  <a href="tel:+48608355327">Zadzwoń: 608 355 327</a>
-  <a class="mm-login" href="https://pao.164.132.243.94.sslip.io/login">Zaloguj się do aplikacji</a>
-</nav>
 
 <!-- ==================== KINOWA SEKWENCJA WIDEO ==================== -->
 <div id="vjourney" aria-roledescription="karuzela" aria-label="Prezentacja PAO Elite">
@@ -609,7 +588,7 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- ==================== HERO Z INTERAKTYWNYM DOMKIEM ==================== -->
 <section id="dom" class="dom3d-sec">
-  <iframe id="dom3dFrame" src="warianty/dom-rozkladany.html?v=20261130a" title="Interaktywny dom PAO Elite — kliknij część domu"
+  <iframe id="dom3dFrame" src="warianty/dom-rozkladany.html?v=20261130b" title="Interaktywny dom PAO Elite — kliknij część domu"
     loading="lazy" style="display:block;width:100%;height:1040px;border:0;background:var(--bg)"></iframe>
   <div class="domload" id="domLoad" role="status" aria-live="polite">
     <div class="dl-in">
@@ -852,12 +831,19 @@ vjourney.addEventListener('mouseleave', () => { hover = false; vjourney.classLis
 document.addEventListener('visibilitychange', () => { document.hidden ? vids.forEach(v => v.pause()) : vids[cur].play().catch(() => {}); });
 schedule();
 
-/* menu mobilne */
-const menuBtn = document.getElementById('menuBtn'), mobMenu = document.getElementById('mobMenu');
-function setMenu(o){ mobMenu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); }
-menuBtn.onclick = () => setMenu(!mobMenu.classList.contains('open'));
-mobMenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+/* strzałka wstecz w nagłówku (telefon/tablet): zamyka to, co otwarte -> cofa domek -> wraca w miejsce sprzed kotwicy -> na górę -> na samej górze przeładowuje stronę (reset, gdy coś się zepsuje) */
+(function(){var b=document.getElementById('wstecz');if(!b)return;
+ function domWidoczny(){var f=document.getElementById('dom3dFrame');if(!f)return false;var r=f.getBoundingClientRect();return r.bottom>80&&r.top<innerHeight-80}
+ function reszta(){if(location.hash&&history.length>1){history.back();return}
+  if(scrollY>8){scrollTo({top:0,behavior:'smooth'});return}
+  location.reload()}
+ b.addEventListener('click',function(){
+  if(document.querySelector('.um-tlo')){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return}
+  if(domWidoczny()){var f=document.getElementById('dom3dFrame'),got=false;
+   function odp(e){if(e.data&&e.data.type==='dom3d-wstecz-wynik'){got=true;removeEventListener('message',odp);if(!e.data.zrobione)reszta()}}
+   addEventListener('message',odp);try{f.contentWindow.postMessage({type:'dom3d-wstecz'},'*')}catch(_){}
+   setTimeout(function(){if(!got){removeEventListener('message',odp);reszta()}},350);return}
+  reszta()})})();
 
 /* nagłówek: przezroczysty nad karuzelą, jasny po zjechaniu w dół */
 function onScrollHdr(){ hd.classList.toggle('onpage', vjourney.getBoundingClientRect().bottom < innerHeight * 0.55); }

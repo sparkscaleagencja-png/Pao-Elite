@@ -149,6 +149,19 @@ header.onpage .menu-btn span{background:var(--ink)}
 .mobmenu a.mm-wa::before{content:"";width:1.4em;height:1.4em;flex:none;background:url(img/whatsapp-zielony.svg) center/contain no-repeat}
 #vfade{position:absolute;left:0;right:0;bottom:0;height:16vh;pointer-events:none;z-index:5;background:linear-gradient(180deg, rgba(20,22,25,0) 0%, rgba(20,22,25,.82) 100%)}
 .dom3d-sec{position:relative}
+.domload{position:absolute;inset:0;z-index:3;background:var(--bg);transition:opacity .6s ease,visibility 0s .6s}
+.domload.koniec{opacity:0;visibility:hidden;pointer-events:none}
+.dl-in{position:sticky;top:calc(50vh - 130px);display:flex;flex-direction:column;align-items:center;padding:60px 20px;text-align:center}
+.dl-dom{width:150px;height:125px;margin-bottom:18px}
+.dl-l{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240;animation:dlRys 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.dl-l.d2{animation-delay:.25s}.dl-l.d3{animation-delay:.5s;stroke:var(--ink)}.dl-l.d4{animation-delay:.7s;stroke:var(--ink);stroke-width:3}
+@keyframes dlRys{0%{stroke-dashoffset:240}45%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-240}}
+.dl-t{margin:0;font-size:1.45rem;font-weight:800;color:var(--ink)}
+.dl-s{margin:.4rem 0 1.3rem;font-size:1.08rem;color:#33383e}
+.dl-pasek{position:relative;width:min(280px,70vw);height:6px;background:#e2dfd9;overflow:hidden}
+.dl-pasek i{position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--accent);animation:dlPas 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes dlPas{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.dl-l{animation:none;stroke-dashoffset:0}.dl-pasek i{animation-duration:3s}}
 .varr{position:absolute;top:50%;z-index:10;width:52px;height:52px;margin-top:-26px;border:none;border-radius:50%;cursor:pointer;color:#fff;font-size:1.5rem;line-height:1;
   background:rgba(10,13,18,.38);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #ffffff55;transition:background .25s,transform .25s}
 .varr:hover{background:var(--accent);transform:scale(1.08)}
@@ -458,8 +471,15 @@ textarea{min-height:110px;resize:vertical}
 /* pasek umawiania na telefonie (zawsze pod ręką) */
 .umpasek{display:none}
 @media(max-width:760px){
-  .umpasek{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -4px 18px rgba(20,24,30,.18)}
-  .umpasek a{display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:800;font-size:17px;color:#fff;background:#c05a3c}
+  .umpasek{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -4px 18px rgba(20,24,30,.18);
+    transform:translate3d(0,0,0);transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease}
+  .umpasek.ukryj{transform:translate3d(0,115%,0);box-shadow:none;transition-duration:.38s;transition-timing-function:cubic-bezier(.55,0,.75,.4)}
+  .umpasek a{display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:800;font-size:17px;color:#fff;background:#c05a3c;transition:transform .15s ease}
+  .umpasek a:active{transform:scale(.96)}
+  .umpasek .g{position:relative;overflow:hidden}
+  .umpasek .g::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:translate3d(-120%,0,0);pointer-events:none}
+  .umpasek.blysk .g::after{animation:umBlysk 1.1s cubic-bezier(.4,0,.2,1)}
+  @keyframes umBlysk{to{transform:translate3d(260%,0,0)}}
   .umpasek .g{flex:1}
   .umpasek .i{flex:none;width:56px;background:#1d2126}.umpasek .w{background:#1fa855}
   .umpasek svg,.umpasek img{width:26px;height:26px;fill:#fff}
@@ -593,8 +613,16 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- ==================== HERO Z INTERAKTYWNYM DOMKIEM ==================== -->
 <section id="dom" class="dom3d-sec">
-  <iframe id="dom3dFrame" src="warianty/dom-rozkladany.html?v=20261106d" title="Interaktywny dom PAO Elite — kliknij część domu"
+  <iframe id="dom3dFrame" src="warianty/dom-rozkladany.html?v=20261130a" title="Interaktywny dom PAO Elite — kliknij część domu"
     loading="lazy" style="display:block;width:100%;height:1040px;border:0;background:var(--bg)"></iframe>
+  <div class="domload" id="domLoad" role="status" aria-live="polite">
+    <div class="dl-in">
+      <svg class="dl-dom" viewBox="0 0 120 100" aria-hidden="true"><path class="dl-l" d="M14 50 L60 14 L106 50"/><path class="dl-l d2" d="M24 42 V88 H96 V42"/><path class="dl-l d3" d="M50 88 V64 H70 V88"/><path class="dl-l d4" d="M32 56 H44 V66 H32 Z M76 56 H88 V66 H76 Z"/></svg>
+      <p class="dl-t">Wczytuję dom 3D…</p>
+      <p class="dl-s">Za chwilę rozłożysz dach i ścianę na warstwy</p>
+      <div class="dl-pasek"><i></i></div>
+    </div>
+  </div>
 </section>
 
 <!-- ==================== PROCES / DLACZEGO ==================== -->
@@ -723,6 +751,19 @@ textarea{min-height:110px;resize:vertical}
   <a class="i" href="tel:+48608355327" aria-label="Zadzwoń: 608 355 327"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
   <a class="i w" href="https://wa.me/48608355327?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zapyta%C4%87%20o%20wycen%C4%99.%20Wysy%C5%82am%20zdj%C4%99cia%3A" target="_blank" rel="noopener" aria-label="Napisz na WhatsApp"><img src="img/whatsapp-bialy.svg" alt="" width="26" height="26"></a>
 </nav>
+<script>
+/* pasek na telefonie: chowa się przy przewijaniu w dół, wraca płynnie po zatrzymaniu albo przy przewijaniu w górę; nie zasłania góry strony ani formularza */
+(function(){var n=document.querySelector('.umpasek');if(!n||!window.matchMedia)return;var mq=matchMedia('(max-width:760px)'),
+ ruch=matchMedia('(prefers-reduced-motion: reduce)').matches,y0=scrollY,sc=0,t=0,kont=false,widac=null,ost=0;
+ var k=document.getElementById('kontakt');if(k&&'IntersectionObserver' in window)new IntersectionObserver(function(e){kont=e[0].intersectionRatio>.25;ustaw()},{threshold:[0,.25,.5]}).observe(k);
+ function pokaz(v){if(v===widac)return;widac=v;n.classList.toggle('ukryj',!v);
+  if(v&&!ruch&&Date.now()-ost>9000){ost=Date.now();n.classList.remove('blysk');setTimeout(function(){n.classList.add('blysk')},420)}}
+ function ustaw(dol){if(!mq.matches)return;var y=scrollY;if(y<innerHeight*.55||kont)return pokaz(false);pokaz(!dol)}
+ addEventListener('scroll',function(){if(sc)return;sc=requestAnimationFrame(function(){sc=0;var y=scrollY,d=y-y0;
+  if(Math.abs(d)>6){ustaw(d>0&&y>innerHeight*.55);y0=y}clearTimeout(t);t=setTimeout(function(){ustaw(false)},550)})},{passive:true});
+ n.addEventListener('animationend',function(){n.classList.remove('blysk')});
+ ustaw(false)})();
+</script>
 <footer>
   <div class="fwrap">
     <img class="flogo" src="img/logo-pao-elite-tlo.svg" alt="PAO Elite — Perfekcja" width="170" height="163" loading="lazy">
@@ -844,7 +885,11 @@ addEventListener('scroll', onScrollHdr, {passive:true}); onScrollHdr();
 ============================================================ */
 addEventListener('message',e=>{
   if(e.data&&e.data.type==='dom3d-h'){document.getElementById('dom3dFrame').style.height=Math.ceil(e.data.h)+'px'}
+  if(e.data&&e.data.type==='dom3d-gotowy')domGotowy();
 });
+/* ekran ładowania domku: znika po pierwszej klatce 3D; zapas: 2,5 s po wczytaniu ramki (stara wersja z pamięci przeglądarki nie wysyła sygnału) */
+function domGotowy(){var l=document.getElementById('domLoad');if(l)l.classList.add('koniec')}
+(function(){var f=document.getElementById('dom3dFrame');f.addEventListener('load',function(){setTimeout(domGotowy,2500)});try{if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentWindow.__domGotowy)domGotowy()}catch(_){}})();
 
 /* lista usług w formularzu = tytuły kafelków (edytor może je zmieniać); kliknięcie kafla wybiera usługę */
 (function(){

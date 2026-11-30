@@ -1702,6 +1702,7 @@ function frame(now){
   if (hlLayer && M[hlLayer]) M[hlLayer].emissive.copy(HL).multiplyScalar(.45 + .15 * Math.sin(now * .006));
 
   renderer.render(scene, camera);
+  if (!window.__domGotowy){ window.__domGotowy = 1; requestAnimationFrame(() => { try { parent.postMessage({type:"dom3d-gotowy"}, "*"); } catch(_){} }); }
 
   // etykiety czesci (chowane w trybach)
   for (const h of HOTS){ const p = project(h.pos); h.el.style.left = p.x + "px"; h.el.style.top = p.y + "px";
